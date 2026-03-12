@@ -4,28 +4,29 @@ import ProjectCard from './ProjectCard.astro';
 
 const projects = [
   {
+    name: 'Data Drive',
+    description: 'Cloud file hosting and collaboration platform for researchers. Supports multi-file upload/download, per-user sharing permissions, in-browser preview of images, videos and markdown, and user management with storage quotas.',
+    tech: ['FastAPI', 'React', 'MongoDB', 'MinIO', 'Docker'],
+    github: 'https://github.com/shreyash-x/Data-Drive',
+  },
+  {
     name: 'Collaborative Text Editor',
-    description: 'Real-time multi-user text editor with version control and conflict resolution using Operational Transformation.',
-    tech: ['Django', 'React', 'WebSockets', 'Redis'],
-    github: 'https://github.com/shreyash-x',
-  },
-  {
-    name: 'WhatsApp Data Platform',
-    description: 'Full-stack privacy-conscious data collection system for health research. 8,000+ users onboarded in Sierra Leone; funded by the UN and ERC.',
-    tech: ['React', 'Node.js', 'PostgreSQL'],
-    github: 'https://github.com/shreyash-x',
-  },
-  {
-    name: 'Virtual Labs Experiments',
-    description: 'Interactive JavaScript experiments for undergraduate courses in remote areas, reaching 10.5M+ students across India.',
-    tech: ['JavaScript', 'HTML', 'CSS'],
-    live: 'https://vlabs.ac.in',
+    description: 'Real-time multi-user text editor with version control and conflict resolution using Operational Transformation. Built as part of a distributed systems course.',
+    tech: ['Python', 'Django', 'React', 'WebSockets', 'Redis'],
+    github: 'https://github.com/shreyash-x/DS-FIle-Sync',
   },
   {
     name: 'Canteen Portal',
-    description: 'Multi-vendor food ordering platform where vendors can list items and buyers can place orders across vendors.',
-    tech: ['React', 'Node.js', 'MongoDB'],
-    github: 'https://github.com/shreyash-x',
+    description: 'Full-featured MERN food ordering platform: multi-vendor listings, real-time order tracking, wallet system, fuzzy search, vendor dashboards with sales analytics, and email notifications.',
+    tech: ['React', 'Node.js', 'MongoDB', 'Express'],
+    github: 'https://github.com/shreyash-x/Canteen-Portal',
+  },
+  {
+    name: 'Code Playground',
+    description: 'Real-time collaborative HTML/CSS/JS editor with live code execution synced across users via Pusher Channels. Write, run, and share browser experiments instantly.',
+    tech: ['React', 'Node.js', 'Express', 'Pusher'],
+    github: 'https://github.com/shreyash-x/code-playground',
+    live: 'https://codeplay1007.netlify.app/',
   },
 ];
 ---
@@ -33,5 +34,15 @@ const projects = [
   <p class="text-xs uppercase tracking-widest text-[var(--green)] font-semibold mb-8">Projects</p>
   <div class="grid gap-4 md:grid-cols-2">
     {projects.map(p => <ProjectCard {...p} />)}
+  </div>
+  <div class="mt-8 text-center">
+    <a
+      href="https://github.com/shreyash-x"
+      target="_blank"
+      rel="noopener"
+      class="text-sm font-semibold text-[var(--green)] hover:opacity-75 transition-opacity"
+    >
+      See more on GitHub →
+    </a>
   </div>
 </section>
