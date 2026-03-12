@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cp -r evolved-equinox/. . && rm -rf evolved-equinox && ls)",
+      "Bash(npm install:*)",
+      "Bash(npx astro:*)",
+      "Bash(npm ls:*)",
+      "Bash(npm uninstall:*)",
+      "Bash(timeout 15 npm run dev 2>&1 | head -30 || true)",
+      "Bash(timeout 15 npm --prefix /home/shreyash/projects/portfolio run dev 2>&1; true)",
+      "Bash(git init:*)"
+    ]
+  }
+}

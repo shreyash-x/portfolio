@@ -1,0 +1,11 @@
+{"type":"server-started","port":50231,"host":"0.0.0.0","url_host":"localhost","url":"http://localhost:50231","screen_dir":"/home/shreyash/projects/portfolio/.superpowers/brainstorm/414410-1773266314"}
+{"type":"screen-added","file":"/home/shreyash/projects/portfolio/.superpowers/brainstorm/414410-1773266314/aesthetic.html"}
+{"source":"user-event","type":"click","text":"Software Engineer\n      Shreyash\n      Building thoughtful software,one problem at a time.\n      \n        Work\n        About\n        Contact\n      \n    \n    \n      Light Minimal\n      White/off-white, clean typography, high contrast. Timeless, editorial, no noise.","choice":"light-minimal","id":null,"timestamp":1773266415010}
+{"type":"screen-added","file":"/home/shreyash/projects/portfolio/.superpowers/brainstorm/414410-1773266314/green-accent.html"}
+{"source":"user-event","type":"click","text":"S.\n        \n          Work\n          About\n          Contact\n        \n      \n      Hi, I'm Shreyash\n      Full stack dev who lovesbuilding things.\n      See my work →\n    \n    \n      Green as CTA\n      Green on buttons, nav highlights, and the logo mark. Punchier — light base with a clear signature color.","choice":"bold-green","id":null,"timestamp":1773266485953}
+{"type":"screen-added","file":"/home/shreyash/projects/portfolio/.superpowers/brainstorm/414410-1773266314/layout-wireframe.html"}
+{"type":"screen-added","file":"/home/shreyash/projects/portfolio/.superpowers/brainstorm/414410-1773266314/layout-v2.html"}
+{"type":"screen-added","file":"/home/shreyash/projects/portfolio/.superpowers/brainstorm/414410-1773266314/layout-v3.html"}
+{"type":"screen-added","file":"/home/shreyash/projects/portfolio/.superpowers/brainstorm/414410-1773266314/layout-v4.html"}
+{"type":"screen-added","file":"/home/shreyash/projects/portfolio/.superpowers/brainstorm/414410-1773266314/dark-mode.html"}
+{"type":"screen-added","file":"/home/shreyash/projects/portfolio/.superpowers/brainstorm/414410-1773266314/waiting.html"}
