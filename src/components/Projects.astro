@@ -2,7 +2,7 @@
 // src/components/Projects.astro
 import ProjectCard from './ProjectCard.astro';
 
-const projects = [
+const featured = [
   {
     name: 'Data Drive',
     description: 'Cloud file hosting and collaboration platform for researchers. Supports multi-file upload/download, per-user sharing permissions, in-browser preview of images, videos and markdown, and user management with storage quotas.',
@@ -29,20 +29,101 @@ const projects = [
     live: 'https://codeplay1007.netlify.app/',
   },
 ];
+
+const more = [
+  {
+    name: 'WhatsApp Data Platform',
+    description: 'Privacy-conscious full-stack data collection system for health research. Onboarded 8,000+ users in Sierra Leone; project later funded by the UN and ERC.',
+    tech: ['React', 'Node.js', 'PostgreSQL'],
+  },
+  {
+    name: 'WM Dashboard',
+    description: 'Streamlit dashboard for visualising and monitoring JSON data collected via WhatsApp data pipelines.',
+    tech: ['Python', 'Streamlit'],
+    github: 'https://github.com/shreyash-x/WMDash',
+  },
+  {
+    name: 'Simple Renderer',
+    description: 'C++ ray tracer built across a Computer Graphics course: direct and global illumination, uniform, stratified, and importance sampling.',
+    tech: ['C++', 'Ray Tracing'],
+    github: 'https://github.com/shreyash-x/Simple_Renderer',
+  },
+  {
+    name: 'Enhancing xv6 OS',
+    description: 'Extended the xv6 RISC-V kernel with syscall tracing (strace) and multiple CPU scheduling algorithms including FCFS, as part of an Operating Systems course.',
+    tech: ['C', 'xv6', 'RISC-V'],
+    github: 'https://github.com/shreyash-x/Enhancing-Xv6-OS',
+  },
+  {
+    name: 'SJshell',
+    description: 'Custom Unix shell written in C with built-in support for cd, ls, pwd, repeat, pinfo, and process management.',
+    tech: ['C', 'Unix'],
+    github: 'https://github.com/shreyash-x/SJshell',
+  },
+  {
+    name: 'CricBase',
+    description: 'CLI application backed by MySQL for managing and querying a cricket tournament database — player stats, club rosters, filtered lookups.',
+    tech: ['Python', 'MySQL'],
+    github: 'https://github.com/shreyash-x/CricBase',
+  },
+  {
+    name: 'Clash of Clans Clone',
+    description: 'Terminal-playable Clash of Clans clone in Python with combat simulation, pathfinding for troops, difficulty progression, hero abilities, and battle replay recording.',
+    tech: ['Python'],
+    github: 'https://github.com/shreyash-x/ClashOfClans',
+  },
+  {
+    name: 'Submerged Strike',
+    description: 'Android game built with Unity — a submarine combat game with self-explanatory mechanics, playable on tablets.',
+    tech: ['C#', 'Unity'],
+    github: 'https://github.com/shreyash-x/Submerged-Strike',
+  },
+];
 ---
+
 <section id="projects" class="max-w-4xl mx-auto px-6 py-16 border-t border-[var(--border)]">
   <p class="text-xs uppercase tracking-widest text-[var(--green)] font-semibold mb-8">Projects</p>
+
+  <!-- Featured projects (always visible) -->
   <div class="grid gap-4 md:grid-cols-2">
-    {projects.map(p => <ProjectCard {...p} />)}
+    {featured.map(p => <ProjectCard {...p} />)}
   </div>
-  <div class="mt-8 text-center">
+
+  <!-- Extra projects (collapsed by default) -->
+  <div id="projects-extra" class="grid gap-4 md:grid-cols-2 mt-4 hidden">
+    {more.map(p => <ProjectCard {...p} />)}
+  </div>
+
+  <!-- Toggle button -->
+  <div class="mt-8 flex items-center justify-between">
+    <button
+      id="projects-toggle"
+      class="text-sm font-semibold text-[var(--green)] hover:opacity-75 transition-opacity cursor-pointer"
+    >
+      Show {more.length} more projects ↓
+    </button>
     <a
       href="https://github.com/shreyash-x"
       target="_blank"
       rel="noopener"
-      class="text-sm font-semibold text-[var(--green)] hover:opacity-75 transition-opacity"
+      class="text-sm font-semibold text-[var(--text-body)] hover:text-[var(--text-heading)] transition-colors"
     >
-      See more on GitHub →
+      All on GitHub →
     </a>
   </div>
 </section>
+
+<script>
+  const toggle = document.getElementById('projects-toggle')!;
+  const extra = document.getElementById('projects-extra')!;
+  const moreCount = extra.children.length;
+  let expanded = false;
+
+  toggle.addEventListener('click', () => {
+    expanded = !expanded;
+    extra.classList.toggle('hidden', !expanded);
+    toggle.textContent = expanded
+      ? 'Show less ↑'
+      : `Show ${moreCount} more projects ↓`;
+  });
+</script>
