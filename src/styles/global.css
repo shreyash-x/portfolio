@@ -1,7 +1,8 @@
 /* src/styles/global.css */
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+/* Tailwind v4: declare dark mode via .dark class on <html> */
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   --bg: #f9f7f1;
