@@ -1,0 +1,46 @@
+---
+// src/components/Nav.astro
+import DarkModeToggle from './DarkModeToggle.astro';
+---
+<header
+  id="site-nav"
+  class="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
+>
+  <nav class="max-w-4xl mx-auto px-6 py-4 flex items-center justify-between">
+    <!-- Logo -->
+    <a href="/" class="font-extrabold text-base text-[var(--text-heading)]">
+      S<span class="text-[var(--green)]">.</span>
+    </a>
+
+    <!-- Links -->
+    <div class="flex items-center gap-6 text-sm text-[var(--text-body)]">
+      <a href="/#about" class="hover:text-[var(--text-heading)] transition-colors">About</a>
+      <a href="/#skills" class="hover:text-[var(--text-heading)] transition-colors">Skills</a>
+      <a href="/#projects" class="hover:text-[var(--text-heading)] transition-colors">Projects</a>
+      <a href="/blog" class="hover:text-[var(--text-heading)] transition-colors">Blog</a>
+      <a
+        href="mailto:shreyashjain2002@gmail.com"
+        class="bg-[var(--green)] text-white px-3 py-1 rounded text-sm font-semibold hover:opacity-90 transition-opacity"
+      >
+        Contact
+      </a>
+      <DarkModeToggle />
+    </div>
+  </nav>
+</header>
+
+<script>
+  // Add background when scrolled
+  const nav = document.getElementById('site-nav')!;
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 20) {
+      nav.style.backgroundColor = 'var(--bg-nav)';
+      nav.style.backdropFilter = 'blur(8px)';
+      nav.style.borderBottom = '1px solid var(--border)';
+    } else {
+      nav.style.backgroundColor = 'transparent';
+      nav.style.backdropFilter = 'none';
+      nav.style.borderBottom = 'none';
+    }
+  });
+</script>
