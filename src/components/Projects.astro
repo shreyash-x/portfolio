@@ -5,25 +5,25 @@ import ProjectCard from './ProjectCard.astro';
 const featured = [
   {
     name: 'Data Drive',
-    description: 'Cloud file hosting and collaboration platform for researchers. Supports multi-file upload/download, per-user sharing permissions, in-browser preview of images, videos and markdown, and user management with storage quotas.',
+    description: 'Cloud file hosting and collaboration platform for researchers. Multi-file upload/download, per-user sharing permissions, in-browser preview of images, videos and markdown, user management with storage quotas.',
     tech: ['FastAPI', 'React', 'MongoDB', 'MinIO', 'Docker'],
     github: 'https://github.com/shreyash-x/Data-Drive',
   },
   {
     name: 'Collaborative Text Editor',
-    description: 'Real-time multi-user text editor with version control and conflict resolution using Operational Transformation. Built as part of a distributed systems course.',
-    tech: ['Python', 'Django', 'React', 'WebSockets', 'Redis'],
+    description: 'Real-time multi-user document editor using CRDTs (Yjs) for conflict-free sync, Remirror (ProseMirror) for rich text, Django Channels for WebSockets, and Redis as the channel layer.',
+    tech: ['Django', 'React', 'Yjs', 'Redis', 'WebSockets'],
     github: 'https://github.com/shreyash-x/DS-FIle-Sync',
   },
   {
     name: 'Canteen Portal',
-    description: 'Full-featured MERN food ordering platform: multi-vendor listings, real-time order tracking, wallet system, fuzzy search, vendor dashboards with sales analytics, and email notifications.',
+    description: 'Full-featured MERN food ordering platform: multi-vendor listings, real-time order tracking, wallet payments, fuzzy search, vendor dashboards with sales analytics, and email notifications.',
     tech: ['React', 'Node.js', 'MongoDB', 'Express'],
     github: 'https://github.com/shreyash-x/Canteen-Portal',
   },
   {
     name: 'Code Playground',
-    description: 'Real-time collaborative HTML/CSS/JS editor with live code execution synced across users via Pusher Channels. Write, run, and share browser experiments instantly.',
+    description: 'Real-time collaborative HTML/CSS/JS editor with live execution synced across users via Pusher Channels. Write, run, and share browser experiments instantly.',
     tech: ['React', 'Node.js', 'Express', 'Pusher'],
     github: 'https://github.com/shreyash-x/code-playground',
     live: 'https://codeplay1007.netlify.app/',
@@ -33,48 +33,78 @@ const featured = [
 const more = [
   {
     name: 'WhatsApp Data Platform',
-    description: 'Privacy-conscious full-stack data collection system for health research. Onboarded 8,000+ users in Sierra Leone; project later funded by the UN and ERC.',
+    description: 'Privacy-conscious full-stack data collection system for health research. Onboarded 8,000+ users in Sierra Leone for a WhatsApp-based health data project; later funded by the UN and ERC.',
     tech: ['React', 'Node.js', 'PostgreSQL'],
   },
   {
     name: 'WM Dashboard',
-    description: 'Streamlit dashboard for visualising and monitoring JSON data collected via WhatsApp data pipelines.',
-    tech: ['Python', 'Streamlit'],
+    description: 'Multi-page Streamlit dashboard for visualising WhatsApp Explorer data — messages per participant, stored files, activity timelines — with interactive Plotly charts.',
+    tech: ['Python', 'Streamlit', 'Plotly', 'Pandas'],
     github: 'https://github.com/shreyash-x/WMDash',
   },
   {
+    name: 'WhatsApp Bot',
+    description: 'Conversational WhatsApp chatbot built with Flask, Twilio\'s WhatsApp Business API, and Google Dialogflow for NLU. Deployed via Twilio sandbox with Small Talk capabilities.',
+    tech: ['Python', 'Flask', 'Twilio', 'Dialogflow'],
+    github: 'https://github.com/shreyash-x/Whatsapp-Bot',
+  },
+  {
+    name: 'ADAM Optimizer Study',
+    description: 'Empirical study of the Adam optimizer and its variants across NNs, CNNs, and logistic regression. Sweeps over learning rates and β parameters to analyse convergence and training stability.',
+    tech: ['Python', 'Jupyter', 'NumPy', 'TensorFlow'],
+    github: 'https://github.com/shreyash-x/ADAM',
+  },
+  {
+    name: 'AlgoBook',
+    description: 'Django web app that presents classic algorithms as visual, interactive, beginner-friendly walkthroughs — structured by category with no setup required for end users.',
+    tech: ['Django', 'JavaScript', 'HTML', 'CSS'],
+    github: 'https://github.com/shreyash-x/AlgoBook',
+  },
+  {
     name: 'Simple Renderer',
-    description: 'C++ ray tracer built across a Computer Graphics course: direct and global illumination, uniform, stratified, and importance sampling.',
-    tech: ['C++', 'Ray Tracing'],
+    description: 'Progressive C++ ray tracer built across 4 assignments: ray-object intersection, direct illumination with area lights, global illumination (multi-bounce), and uniform / stratified / importance sampling.',
+    tech: ['C++17', 'CMake', 'OpenGL'],
     github: 'https://github.com/shreyash-x/Simple_Renderer',
   },
   {
     name: 'Enhancing xv6 OS',
-    description: 'Extended the xv6 RISC-V kernel with syscall tracing (strace) and multiple CPU scheduling algorithms including FCFS, as part of an Operating Systems course.',
+    description: 'Extended the xv6 RISC-V kernel with syscall tracing (strace with bitmask filtering) and three swappable CPU schedulers — FCFS, Priority-Based (PBS), and MLFQ — selectable at build time.',
     tech: ['C', 'xv6', 'RISC-V'],
     github: 'https://github.com/shreyash-x/Enhancing-Xv6-OS',
   },
   {
     name: 'SJshell',
-    description: 'Custom Unix shell written in C with built-in support for cd, ls, pwd, repeat, pinfo, and process management.',
-    tech: ['C', 'Unix'],
+    description: 'Feature-rich Unix shell in C: built-in commands (cd, ls, pwd, echo, pinfo), background/foreground process management, I/O redirection, piping, and signal handling (Ctrl+C/Z).',
+    tech: ['C', 'POSIX', 'Linux'],
     github: 'https://github.com/shreyash-x/SJshell',
   },
   {
+    name: 'Concurrency & Networking',
+    description: 'Systems programming assignments solving real-world concurrency problems using POSIX threads, mutexes, semaphores, condition variables, and socket programming in C/C++.',
+    tech: ['C', 'C++', 'pthreads', 'Sockets'],
+    github: 'https://github.com/shreyash-x/Concurrency-Parallelism-Networking',
+  },
+  {
+    name: 'Football News',
+    description: 'Daily football news app powered by the Contentful headless CMS — content is managed in a dashboard and served via REST API with no code changes needed to publish articles.',
+    tech: ['JavaScript', 'HTML', 'Contentful'],
+    github: 'https://github.com/shreyash-x/FootballNews',
+  },
+  {
     name: 'CricBase',
-    description: 'CLI application backed by MySQL for managing and querying a cricket tournament database — player stats, club rosters, filtered lookups.',
+    description: 'CLI application backed by MySQL for managing and querying a cricket tournament database — player stats, club rosters, filtered lookups by age, wicket-keepers, and more.',
     tech: ['Python', 'MySQL'],
     github: 'https://github.com/shreyash-x/CricBase',
   },
   {
     name: 'Clash of Clans Clone',
-    description: 'Terminal-playable Clash of Clans clone in Python with combat simulation, pathfinding for troops, difficulty progression, hero abilities, and battle replay recording.',
+    description: 'Terminal-playable Clash of Clans clone in Python with combat simulation, wall-avoiding pathfinding for troops, difficulty progression, hero abilities (Leviathan Axe, Eagle Arrow), and battle replay.',
     tech: ['Python'],
     github: 'https://github.com/shreyash-x/ClashOfClans',
   },
   {
     name: 'Submerged Strike',
-    description: 'Android game built with Unity — a submarine combat game with self-explanatory mechanics, playable on tablets.',
+    description: 'Android submarine combat game built with Unity, available as an APK for tablets.',
     tech: ['C#', 'Unity'],
     github: 'https://github.com/shreyash-x/Submerged-Strike',
   },
@@ -94,7 +124,7 @@ const more = [
     {more.map(p => <ProjectCard {...p} />)}
   </div>
 
-  <!-- Toggle button -->
+  <!-- Toggle + GitHub link -->
   <div class="mt-8 flex items-center justify-between">
     <button
       id="projects-toggle"
@@ -125,5 +155,8 @@ const more = [
     toggle.textContent = expanded
       ? 'Show less ↑'
       : `Show ${moreCount} more projects ↓`;
+    if (expanded) {
+      extra.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
   });
 </script>
