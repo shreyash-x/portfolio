@@ -1,1 +1,46 @@
-@import "tailwindcss";
+/* src/styles/global.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #f9f7f1;
+  --bg-nav: #f2efe6;
+  --bg-card: #fdfcf8;
+  --border: #e5e1d6;
+  --text-heading: #111111;
+  --text-body: #6b7280;
+  --green: #16a34a;
+  --green-tag-bg: #f0fdf4;
+  --green-tag-text: #15803d;
+  --green-tag-border: #bbf7d0;
+  --green-tag-bg-muted: #edeae0;
+  --green-tag-text-muted: #6b7280;
+  --green-tag-border-muted: #d6d2c5;
+}
+
+.dark {
+  --bg: #161614;
+  --bg-nav: #1c1c19;
+  --bg-card: #1e1e1b;
+  --border: #2e2e2a;
+  --text-heading: #f0efe8;
+  --text-body: #9ca3af;
+  --green: #16a34a;
+  --green-tag-bg: #0f2918;
+  --green-tag-text: #4ade80;
+  --green-tag-border: #14532d;
+  --green-tag-bg-muted: #1e1e1b;
+  --green-tag-text-muted: #6b7280;
+  --green-tag-border-muted: #2e2e2a;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text-body);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+html {
+  scroll-behavior: smooth;
+}
