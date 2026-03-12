@@ -1,0 +1,28 @@
+---
+// src/pages/blog/index.astro
+import Base from '../../layouts/Base.astro';
+import BlogCard from '../../components/BlogCard.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog'))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+<Base title="Writing — Shreyash Jain" description="Thoughts on engineering, tools, and building software.">
+  <div class="max-w-4xl mx-auto px-6 py-16">
+    <h1 class="text-3xl font-extrabold text-[var(--text-heading)] mb-12">Writing</h1>
+    <div class="grid gap-4 sm:grid-cols-2 md:grid-cols-3">
+      {posts.map(post => (
+        <BlogCard
+          title={post.data.title}
+          pubDate={post.data.pubDate}
+          readTime={post.data.readTime}
+          coverImage={post.data.coverImage}
+          slug={post.id}
+        />
+      ))}
+    </div>
+    {posts.length === 0 && (
+      <p class="text-[var(--text-body)]">No posts yet. Check back soon.</p>
+    )}
+  </div>
+</Base>

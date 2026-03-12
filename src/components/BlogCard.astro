@@ -1,0 +1,37 @@
+---
+// src/components/BlogCard.astro
+interface Props {
+  title: string;
+  pubDate: Date;
+  readTime?: string;
+  coverImage?: string;
+  slug: string;
+}
+const { title, pubDate, readTime, coverImage, slug } = Astro.props;
+
+const formattedDate = pubDate.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+// readTime is optional — supply it in frontmatter for accuracy
+const displayReadTime = readTime;
+---
+<a
+  href={`/blog/${slug}`}
+  class="block bg-[var(--bg-card)] border border-[var(--border)] rounded-lg overflow-hidden hover:border-[var(--green)] transition-colors group"
+>
+  <!-- Cover image area -->
+  <div class="h-36 overflow-hidden bg-gradient-to-br from-green-100 to-green-200">
+    {coverImage && coverImage.length > 0 ? (
+      <img
+        src={coverImage}
+        alt={title}
+        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+      />
+    ) : (
+      <div class="w-full h-full flex items-center justify-center text-[var(--green)] opacity-30 text-4xl font-mono">//</div>
+    )}
+  </div>
+  <!-- Content -->
+  <div class="p-4">
+    <h3 class="font-bold text-[var(--text-heading)] text-sm leading-snug mb-2 group-hover:text-[var(--green)] transition-colors">{title}</h3>
+    <p class="text-xs text-[var(--text-body)]">{formattedDate}{displayReadTime && ` · ${displayReadTime}`}</p>
+  </div>
+</a>

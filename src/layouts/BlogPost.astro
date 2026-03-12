@@ -1,0 +1,47 @@
+---
+// src/layouts/BlogPost.astro
+import Base from './Base.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  pubDate: Date;
+  readTime?: string;
+  coverImage?: string;
+}
+
+const { title, description, pubDate, readTime, coverImage } = Astro.props;
+const formattedDate = pubDate.toLocaleDateString('en-US', {
+  year: 'numeric', month: 'long', day: 'numeric',
+});
+---
+<Base title={`${title} — Shreyash Jain`} description={description}>
+  <article class="max-w-2xl mx-auto px-6 py-16">
+    <!-- Back link -->
+    <a href="/blog" class="text-sm text-[var(--green)] font-semibold hover:opacity-75 transition-opacity mb-8 inline-block">
+      ← All posts
+    </a>
+    <!-- Cover image (if provided and non-empty) -->
+    {coverImage && coverImage.length > 0 && (
+      <img
+        src={coverImage}
+        alt={title}
+        class="w-full rounded-lg mb-10 object-cover max-h-72"
+      />
+    )}
+    <!-- Header -->
+    <header class="mb-10">
+      <p class="text-xs text-[var(--text-body)] mb-3">
+        {formattedDate}{readTime && ` · ${readTime}`}
+      </p>
+      <h1 class="text-3xl md:text-4xl font-extrabold text-[var(--text-heading)] leading-tight">{title}</h1>
+    </header>
+    <!-- Prose content -->
+    <div class="prose prose-stone dark:prose-invert max-w-none
+      prose-headings:font-extrabold
+      prose-a:text-[var(--green)]
+      prose-pre:bg-[var(--bg-card)] prose-pre:border prose-pre:border-[var(--border)]">
+      <slot />
+    </div>
+  </article>
+</Base>

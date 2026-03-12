@@ -1,0 +1,28 @@
+---
+// src/components/BlogPreview.astro
+import { getCollection } from 'astro:content';
+import BlogCard from './BlogCard.astro';
+
+const posts = (await getCollection('blog'))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+---
+{posts.length > 0 && (
+  <section id="blog" class="max-w-4xl mx-auto px-6 py-16 border-t border-[var(--border)]">
+    <div class="flex items-center justify-between mb-8">
+      <p class="text-xs uppercase tracking-widest text-[var(--green)] font-semibold">Latest Posts</p>
+      <a href="/blog" class="text-xs font-semibold text-[var(--green)] hover:opacity-75 transition-opacity">All posts →</a>
+    </div>
+    <div class="grid gap-4 sm:grid-cols-2 md:grid-cols-3">
+      {posts.map(post => (
+        <BlogCard
+          title={post.data.title}
+          pubDate={post.data.pubDate}
+          readTime={post.data.readTime}
+          coverImage={post.data.coverImage}
+          slug={post.id}
+        />
+      ))}
+    </div>
+  </section>
+)}
