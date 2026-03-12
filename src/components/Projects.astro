@@ -1,0 +1,37 @@
+---
+// src/components/Projects.astro
+import ProjectCard from './ProjectCard.astro';
+
+const projects = [
+  {
+    name: 'Collaborative Text Editor',
+    description: 'Real-time multi-user text editor with version control and conflict resolution using Operational Transformation.',
+    tech: ['Django', 'React', 'WebSockets', 'Redis'],
+    github: 'https://github.com/shreyash-x',
+  },
+  {
+    name: 'WhatsApp Data Platform',
+    description: 'Full-stack privacy-conscious data collection system for health research. 8,000+ users onboarded in Sierra Leone; funded by the UN and ERC.',
+    tech: ['React', 'Node.js', 'PostgreSQL'],
+    github: 'https://github.com/shreyash-x',
+  },
+  {
+    name: 'Virtual Labs Experiments',
+    description: 'Interactive JavaScript experiments for undergraduate courses in remote areas, reaching 10.5M+ students across India.',
+    tech: ['JavaScript', 'HTML', 'CSS'],
+    live: 'https://vlabs.ac.in',
+  },
+  {
+    name: 'Canteen Portal',
+    description: 'Multi-vendor food ordering platform where vendors can list items and buyers can place orders across vendors.',
+    tech: ['React', 'Node.js', 'MongoDB'],
+    github: 'https://github.com/shreyash-x',
+  },
+];
+---
+<section id="projects" class="max-w-4xl mx-auto px-6 py-16 border-t border-[var(--border)]">
+  <p class="text-xs uppercase tracking-widest text-[var(--green)] font-semibold mb-8">Projects</p>
+  <div class="grid gap-4 md:grid-cols-2">
+    {projects.map(p => <ProjectCard {...p} />)}
+  </div>
+</section>

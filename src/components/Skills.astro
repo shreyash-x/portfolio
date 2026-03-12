@@ -1,0 +1,23 @@
+---
+// src/components/Skills.astro
+
+const primary = ['JavaScript', 'TypeScript', 'React', 'Java', 'Python', 'Node.js', 'Spring Boot'];
+const secondary = ['PostgreSQL', 'Redis', 'Docker', 'AWS', 'Django', 'Git', 'WebSockets', 'SQL'];
+---
+<section id="skills" class="max-w-4xl mx-auto px-6 py-16 border-t border-[var(--border)]">
+  <p class="text-xs uppercase tracking-widest text-[var(--green)] font-semibold mb-8">Skills &amp; Stack</p>
+  <div class="flex flex-wrap gap-2 mb-4">
+    {primary.map(skill => (
+      <span class="bg-[var(--green-tag-bg)] text-[var(--green-tag-text)] border border-[var(--green-tag-border)] px-3 py-1 rounded text-sm font-mono">
+        {skill}
+      </span>
+    ))}
+  </div>
+  <div class="flex flex-wrap gap-2">
+    {secondary.map(skill => (
+      <span class="bg-[var(--green-tag-bg-muted)] text-[var(--green-tag-text-muted)] border border-[var(--green-tag-border-muted)] px-3 py-1 rounded text-sm font-mono">
+        {skill}
+      </span>
+    ))}
+  </div>
+</section>

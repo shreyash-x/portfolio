@@ -1,0 +1,36 @@
+---
+// src/components/About.astro
+---
+<section id="about" class="max-w-4xl mx-auto px-6 py-16 border-t border-[var(--border)]">
+  <p class="text-xs uppercase tracking-widest text-[var(--green)] font-semibold mb-8">About</p>
+  <div class="flex gap-8 items-start flex-wrap md:flex-nowrap">
+    <!-- Avatar -->
+    <div class="flex-shrink-0">
+      <img
+        src="/avatar.jpg"
+        alt="Shreyash Jain"
+        width="96"
+        height="96"
+        class="w-24 h-24 rounded-full object-cover ring-2 ring-[var(--green)] ring-offset-2 ring-offset-[var(--bg)]"
+        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+      />
+      <!-- Fallback initials avatar -->
+      <div
+        style="display:none"
+        class="w-24 h-24 rounded-full bg-gradient-to-br from-green-200 to-green-400 ring-2 ring-[var(--green)] ring-offset-2 ring-offset-[var(--bg)] flex items-center justify-center text-2xl font-extrabold text-green-800"
+      >
+        SJ
+      </div>
+    </div>
+    <!-- Bio -->
+    <div>
+      <h2 class="text-xl font-extrabold text-[var(--text-heading)] mb-3">Shreyash Jain</h2>
+      <p class="text-[var(--text-body)] leading-relaxed max-w-2xl">
+        I'm a software engineer at Goldman Sachs, where I build and scale electronic trading systems.
+        I graduated from IIIT Hyderabad with a B.Tech in Computer Science (GPA 9.0) and have worked across
+        full-stack product development, research, and systems at scale. I care about clean code, thoughtful
+        architecture, and software that ships and makes a difference.
+      </p>
+    </div>
+  </div>
+</section>
